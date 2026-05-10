@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Owner/Admin Portal</h1>
+
+  <div id="loginBox">
+    <input type="email" id="adminEmail" placeholder="Admin email">
+    <input type="password" id="adminPassword" placeholder="Password">
+    <button onclick="adminLogin()">Login</button>
+  </div>
+
+  <button onclick="logout()">Logout</button>
+</header>
+
+<section>
+  <h2>Add Product Listing</h2>
+
+  <input type="text" id="name" placeholder="Product name">
+  <input type="number" id="price" placeholder="Price">
+  <input type="text" id="image" placeholder="Image URL">
+  <textarea id="description" placeholder="Description"></textarea>
+  <button onclick="addProduct()">Add Product</button>
+</section>
+
+<section>
+  <h2>Orders</h2>
+  <div id="orders"></div>
+</section>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
