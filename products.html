@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Manage Products | ShoeShop Admin</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="admin-header">
+    <div>
+      <h1>Product Management</h1>
+
+      <p>Add, edit and delete store products</p>
+    </div>
+
+    <div class="header-actions">
+
+      <a
+        href="index.html"
+        class="back-dashboard-button"
+      >
+        ← Dashboard
+      </a>
+
+      <span id="adminStatus">
+        Checking login...
+      </span>
+
+      <button
+        id="logoutButton"
+        class="logout-btn"
+        type="button"
+      >
+        Logout
+      </button>
+
+    </div>
+  </header>
+
+  <!-- Loading/access message -->
+  <section
+    id="accessMessageSection"
+    class="login-section"
+  >
+    <div class="login-card access-card">
+
+      <h2>Checking Access</h2>
+
+      <p id="accessMessage">
+        Please wait while your administrator account is verified.
+      </p>
+
+      <a
+        href="index.html"
+        id="loginPageButton"
+        class="primary-link-button"
+      >
+        Go to Admin Login
+      </a>
+
+    </div>
+  </section>
+
+  <!-- Products dashboard -->
+  <main
+    id="productsDashboard"
+    class="admin-dashboard"
+  >
+
+    <!-- Navigation -->
+    <section class="dashboard-section products-page-heading">
+
+      <div>
+        <h2>Products</h2>
+
+        <p>
+          Add new products and manage your current product listings.
+        </p>
+      </div>
+
+      <a
+        href="#existingProducts"
+        class="secondary-link-button"
+      >
+        View Existing Products
+      </a>
+
+    </section>
+
+    <!-- Add product -->
+    <section class="dashboard-section">
+
+      <div class="section-heading">
+        <div>
+          <h2>Add New Product</h2>
+
+          <p>
+            Complete the form to add a product to your shop.
+          </p>
+        </div>
+      </div>
+
+      <form
+        id="addProductForm"
+        class="product-form"
+      >
+
+        <div class="form-group">
+          <label for="name">
+            Product name
+          </label>
+
+          <input
+            type="text"
+            id="name"
+            placeholder="Example: Nike Air Max"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="price">
+            Price
+          </label>
+
+          <input
+            type="number"
+            id="price"
+            placeholder="Example: 89.99"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="category">
+            Category
+          </label>
+
+          <select id="category" required>
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Kids">Kids</option>
+            <option value="Sports">Sports</option>
+            <option value="Casual">Casual</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="stock">
+            Stock quantity
+          </label>
+
+          <input
+            type="number"
+            id="stock"
+            placeholder="Example: 20"
+            min="0"
+            step="1"
+            value="0"
+            required
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="image">
+            Product image URL
+          </label>
+
+          <input
+            type="url"
+            id="image"
+            placeholder="https://example.com/shoe.jpg"
+            required
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="description">
+            Product description
+          </label>
+
+          <textarea
+            id="description"
+            rows="5"
+            placeholder="Enter a description of the product"
+            required
+          ></textarea>
+        </div>
+
+        <div class="full-width form-action-row">
+          <button
+            id="addProductButton"
+            type="submit"
+            class="primary-btn"
+          >
+            Add Product
+          </button>
+
+          <button
+            id="resetProductButton"
+            type="reset"
+            class="secondary-btn"
+          >
+            Clear Form
+          </button>
+        </div>
+
+        <p
+          id="addProductMessage"
+          class="form-message full-width"
+        ></p>
+
+      </form>
+
+    </section>
+
+    <!-- Existing products -->
+    <section
+      id="existingProducts"
+      class="dashboard-section"
+    >
+
+      <div class="section-heading">
+        <div>
+          <h2>Existing Products</h2>
+
+          <p>
+            Edit or delete products currently displayed in your shop.
+          </p>
+        </div>
+
+        <span
+          id="productCount"
+          class="count-badge"
+        >
+          0 products
+        </span>
+      </div>
+
+      <div
+        id="productsMessage"
+        class="message"
+      ></div>
+
+      <div
+        id="adminProducts"
+        class="admin-product-grid"
+      >
+        <!-- Products appear here -->
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Edit product modal -->
+  <div
+    id="editProductPopup"
+    class="modal-overlay"
+  >
+    <div class="modal-card">
+
+      <button
+        id="closeEditPopupButton"
+        type="button"
+        class="modal-close"
+        aria-label="Close edit product form"
+      >
+        &times;
+      </button>
+
+      <h2>Edit Product</h2>
+
+      <p>
+        Update the information for this product.
+      </p>
+
+      <form
+        id="editProductForm"
+        class="product-form modal-form"
+      >
+
+        <input
+          type="hidden"
+          id="editProductId"
+        >
+
+        <div class="form-group">
+          <label for="editName">
+            Product name
+          </label>
+
+          <input
+            type="text"
+            id="editName"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="editPrice">
+            Price
+          </label>
+
+          <input
+            type="number"
+            id="editPrice"
+            min="0"
+            step="0.01"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="editCategory">
+            Category
+          </label>
+
+          <select id="editCategory" required>
+            <option value="Men">Men</option>
+            <option value="Women">Women</option>
+            <option value="Kids">Kids</option>
+            <option value="Sports">Sports</option>
+            <option value="Casual">Casual</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="editStock">
+            Stock quantity
+          </label>
+
+          <input
+            type="number"
+            id="editStock"
+            min="0"
+            step="1"
+            required
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="editImage">
+            Product image URL
+          </label>
+
+          <input
+            type="url"
+            id="editImage"
+            required
+          >
+        </div>
+
+        <div class="form-group full-width">
+          <label for="editDescription">
+            Product description
+          </label>
+
+          <textarea
+            id="editDescription"
+            rows="5"
+            required
+          ></textarea>
+        </div>
+
+        <div class="modal-buttons full-width">
+
+          <button
+            id="cancelEditButton"
+            type="button"
+            class="secondary-btn"
+          >
+            Cancel
+          </button>
+
+          <button
+            id="saveProductButton"
+            type="submit"
+            class="primary-btn"
+          >
+            Save Changes
+          </button>
+
+        </div>
+
+        <p
+          id="editProductMessage"
+          class="form-message full-width"
+        ></p>
+
+      </form>
+
+    </div>
+  </div>
+
+  <script
+    type="module"
+    src="products.js"
+  ></script>
+
+</body>
+</html>

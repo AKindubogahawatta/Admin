@@ -1,38 +1,238 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Admin Portal</title>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>ShoeShop Admin Dashboard</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-  <h1>Owner/Admin Portal</h1>
+  <!-- Header -->
+  <header class="admin-header">
+    <div>
+      <h1>ShoeShop Admin</h1>
+      <p>Manage your store and customer orders</p>
+    </div>
 
-  <div id="loginBox">
-    <input type="email" id="adminEmail" placeholder="Admin email">
-    <input type="password" id="adminPassword" placeholder="Password">
-    <button onclick="adminLogin()">Login</button>
+    <div class="header-actions">
+      <span id="adminStatus">Not logged in</span>
+
+      <button
+        id="logoutButton"
+        class="logout-btn"
+        type="button"
+      >
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- Login section -->
+  <section id="loginSection" class="login-section">
+    <div class="login-card">
+
+      <h2>Admin Login</h2>
+
+      <p>Login to access the admin dashboard.</p>
+
+      <label for="adminEmail">
+        Email address
+      </label>
+
+      <input
+        type="email"
+        id="adminEmail"
+        placeholder="Admin email"
+        autocomplete="email"
+      >
+
+      <label for="adminPassword">
+        Password
+      </label>
+
+      <input
+        type="password"
+        id="adminPassword"
+        placeholder="Password"
+        autocomplete="current-password"
+      >
+
+      <button
+        id="loginButton"
+        class="primary-btn"
+        type="button"
+      >
+        Login
+      </button>
+
+      <p id="loginMessage" class="form-message"></p>
+
+    </div>
+  </section>
+
+  <!-- Dashboard -->
+  <main id="adminDashboard" class="admin-dashboard">
+
+    <!-- Dashboard navigation -->
+    <section class="dashboard-section dashboard-welcome">
+
+      <div>
+        <h2>Admin Dashboard</h2>
+
+        <p>
+          View customer orders or manage your store products.
+        </p>
+      </div>
+
+      <a
+        href="products.html"
+        class="products-page-button"
+      >
+        Manage Products
+      </a>
+
+    </section>
+
+    <!-- Dashboard cards -->
+    <section class="admin-navigation-grid">
+
+      <a
+        href="products.html"
+        class="admin-navigation-card"
+      >
+        <div class="navigation-icon">
+          👟
+        </div>
+
+        <div>
+          <h3>Products</h3>
+
+          <p>
+            Add new products and edit or delete existing products.
+          </p>
+        </div>
+
+        <span class="navigation-arrow">
+          →
+        </span>
+      </a>
+
+      <a
+        href="#customerOrders"
+        class="admin-navigation-card"
+      >
+        <div class="navigation-icon">
+          📦
+        </div>
+
+        <div>
+          <h3>Orders</h3>
+
+          <p>
+            View orders and update their delivery status.
+          </p>
+        </div>
+
+        <span class="navigation-arrow">
+          ↓
+        </span>
+      </a>
+
+    </section>
+
+    <!-- Customer orders -->
+    <section
+      id="customerOrders"
+      class="dashboard-section"
+    >
+      <div class="section-heading">
+        <div>
+          <h2>Customer Orders</h2>
+
+          <p>
+            New customer orders will appear here automatically.
+          </p>
+        </div>
+
+        <span id="orderCount" class="count-badge">
+          0 orders
+        </span>
+      </div>
+
+      <!-- Order filters -->
+<div class="order-filters">
+
+  <div class="filter-group">
+    <label for="orderDateFrom">From date</label>
+
+    <input
+      type="date"
+      id="orderDateFrom"
+    >
   </div>
 
-  <button onclick="logout()">Logout</button>
-</header>
+  <div class="filter-group">
+    <label for="orderDateTo">To date</label>
 
-<section>
-  <h2>Add Product Listing</h2>
+    <input
+      type="date"
+      id="orderDateTo"
+    >
+  </div>
 
-  <input type="text" id="name" placeholder="Product name">
-  <input type="number" id="price" placeholder="Price">
-  <input type="text" id="image" placeholder="Image URL">
-  <textarea id="description" placeholder="Description"></textarea>
-  <button onclick="addProduct()">Add Product</button>
-</section>
+  <div class="filter-group">
+    <label for="orderStatusFilter">Order status</label>
 
-<section>
-  <h2>Orders</h2>
-  <div id="orders"></div>
-</section>
+    <select id="orderStatusFilter">
+      <option value="all">All statuses</option>
+      <option value="Pending">Pending</option>
+      <option value="Processing">Processing</option>
+      <option value="Shipped">Shipped</option>
+      <option value="Completed">Completed</option>
+      <option value="Cancelled">Cancelled</option>
+    </select>
+  </div>
 
-<script type="module" src="app.js"></script>
+  <div class="filter-actions">
+    <button
+      id="applyOrderFilters"
+      type="button"
+      class="primary-btn"
+    >
+      Apply Filters
+    </button>
+
+    <button
+      id="clearOrderFilters"
+      type="button"
+      class="secondary-btn"
+    >
+      Clear
+    </button>
+  </div>
+
+</div>
+
+<div id="activeFilterMessage" class="filter-result-message"></div>
+
+<div id="ordersMessage" class="message"></div>
+
+<div id="orders" class="orders-container">
+  <!-- Orders appear here -->
+</div>
+    </section>
+
+  </main>
+
+  <script type="module" src="app.js"></script>
+
 </body>
 </html>
